@@ -2,6 +2,8 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+const AUTH_CHECK_TIMEOUT_MS = 5000
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -30,7 +32,20 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
+  // Si Supabase Auth tarda en responder (hipo de red, cold start), Vercel
+  // mata el middleware entero con un 504 antes de que termine. El layout
+  // de /admin/(protected) ya valida la sesión por su cuenta, así que acá
+  // es más seguro dejar pasar la request que colgar el sitio entero.
+  let user = null
+  try {
+    const result = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('auth check timeout')), AUTH_CHECK_TIMEOUT_MS)),
+    ])
+    user = result.data.user
+  } catch {
+    return response
+  }
 
   if (!user) {
     return NextResponse.redirect(new URL('/admin/login', request.url))
