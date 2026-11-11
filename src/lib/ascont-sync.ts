@@ -57,7 +57,8 @@ function normalizeBaseUrl(baseUrl: string): string {
 }
 
 function ascontUrl(baseUrl: string, pathname: string, params: Record<string, string>): string {
-  const url = new URL(pathname, `${normalizeBaseUrl(baseUrl)}/`)
+  // Ruta relativa (sin "/" inicial) para conservar un prefijo en la base, ej. http://IP:8080/AS_SERVER
+  const url = new URL(pathname.replace(/^\/+/, ''), `${normalizeBaseUrl(baseUrl)}/`)
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value)
   }
@@ -111,21 +112,23 @@ export async function fullSync(): Promise<{
   ok: boolean
   categories: number
   products: number
+  notInList?: number
   error?: string
 }> {
   const baseUrl = process.env.ASCONT_BASE_URL
-  const empId   = process.env.ASCONT_EMP_ID ?? '198'
-  const lprId   = process.env.ASCONT_LPR_ID ?? '6'
+  const empId   = process.env.ASCONT_EMP_ID?.trim() || '1308'
+  const lprId   = process.env.ASCONT_LPR_ID?.trim() || undefined // opcional: sin lprId devuelve la lista de precios por defecto
 
   if (!baseUrl) return { ok: false, categories: 0, products: 0, error: 'ASCONT_BASE_URL no configurado' }
 
   // ── 1. Fetch precios (fuente primaria — filtra productos sin precio configurado) ──
+  const priceParams: Record<string, string> = lprId ? { empId, lprId } : { empId }
   let priceItems: PriceItem[]
   try {
-    const url = ascontUrl(baseUrl, '/movil/precioapi/precios/', { empId, lprId })
+    const url = ascontUrl(baseUrl, '/movil/precioapi/precios/', priceParams)
     priceItems = await fetchAscontJson<PriceItem[]>(url)
   } catch (e) {
-    const url = ascontUrl(baseUrl, '/movil/precioapi/precios/', { empId, lprId })
+    const url = ascontUrl(baseUrl, '/movil/precioapi/precios/', priceParams)
     const msg = getFetchErrorMessage(e, url)
     return { ok: false, categories: 0, products: 0, error: `Error fetching precios: ${msg}` }
   }
@@ -134,7 +137,7 @@ export async function fullSync(): Promise<{
     return { ok: false, categories: 0, products: 0, error: `Precios: se esperaba array, recibió: ${JSON.stringify(priceItems).slice(0, 300)}` }
   }
   if (priceItems.length === 0) {
-    return { ok: false, categories: 0, products: 0, error: `Precios: array vacío para empId=${empId} lprId=${lprId}` }
+    return { ok: false, categories: 0, products: 0, error: `Precios: array vacío para empId=${empId} lprId=${lprId ?? '(por defecto)'}` }
   }
 
   // ── 2. Fetch stock (fuente secundaria — suma por depósito) ────
@@ -210,14 +213,26 @@ export async function fullSync(): Promise<{
 
   if (prodErr) return { ok: false, categories: 0, products: 0, error: `Error productos: ${prodErr.message}` }
 
-  // ── 5. Eliminar productos que ya no están en la lista de precios ──
+  // ── 5. Productos que ya no están en la lista de precios ──
+  // Por defecto NO se borra nada: se conservan con sus imágenes, ofertas y datos manuales.
+  // Solo se eliminan si se configura ASCONT_PRUNE=true.
   const syncedIds = productRows.map((r) => r.ascont_prs_ide).filter(Boolean)
+  let notInList = 0
   if (syncedIds.length > 0) {
-    await supabaseAdmin
-      .from('products')
-      .delete()
-      .not('ascont_prs_ide', 'is', null)
-      .not('ascont_prs_ide', 'in', `(${syncedIds.join(',')})`)
+    if (process.env.ASCONT_PRUNE === 'true') {
+      await supabaseAdmin
+        .from('products')
+        .delete()
+        .not('ascont_prs_ide', 'is', null)
+        .not('ascont_prs_ide', 'in', `(${syncedIds.join(',')})`)
+    } else {
+      const { count } = await supabaseAdmin
+        .from('products')
+        .select('id', { count: 'exact', head: true })
+        .not('ascont_prs_ide', 'is', null)
+        .not('ascont_prs_ide', 'in', `(${syncedIds.join(',')})`)
+      notInList = count ?? 0
+    }
   }
 
   // ── 6. Log ────────────────────────────────────────────────────
@@ -228,5 +243,5 @@ export async function fullSync(): Promise<{
     created_at:      now,
   })
 
-  return { ok: true, categories: categoryRows.length, products: productRows.length }
+  return { ok: true, categories: categoryRows.length, products: productRows.length, notInList }
 }

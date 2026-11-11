@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
   if (!result.ok) {
     return NextResponse.json({ ok: false, error: result.error }, { status: 500 })
   }
-  return NextResponse.json({ ok: true, categories: result.categories, products: result.products })
+  return NextResponse.json({ ok: true, categories: result.categories, products: result.products, notInList: result.notInList })
 }
 
 // Cron de Vercel (cada 10 min) con CRON_SECRET
@@ -47,5 +47,5 @@ export async function GET(req: NextRequest) {
   if (!result.ok) {
     return NextResponse.json({ ok: false, error: result.error }, { status: 500 })
   }
-  return NextResponse.json({ ok: true, categories: result.categories, products: result.products })
+  return NextResponse.json({ ok: true, categories: result.categories, products: result.products, notInList: result.notInList })
 }
