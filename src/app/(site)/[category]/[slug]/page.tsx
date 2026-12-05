@@ -2,6 +2,7 @@ import { getProductBySlug, getRelatedProducts } from "@/get-api-data/product";
 import { notFound } from "next/navigation";
 import { formatPrice } from "@/utils/formatePrice";
 import { productUrl } from "@/utils/productUrl";
+import { formatDescription } from "@/utils/formatDescription";
 import ProductActions from "@/app/(site)/products/[slug]/ProductActions";
 import ShippingCalculator from "@/app/(site)/products/[slug]/ShippingCalculator";
 import ScrollTopOnMount from "@/app/(site)/products/[slug]/ScrollTopOnMount";
@@ -236,8 +237,8 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           <div className="bg-white border border-gray-3 rounded-2xl p-6 mb-8">
             <h2 className="text-xl font-semibold text-dark mb-4">Descripción</h2>
             <div
-              className="prose text-dark-3 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: product.description }}
+              className="prose max-w-none text-dark-3 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: formatDescription(product.description) }}
             />
           </div>
         )}
