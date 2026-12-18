@@ -75,7 +75,7 @@ export default async function SinStockPage() {
   const pending = alerts.filter((a) => !a.notified)
 
   return (
-    <div className="p-8 max-w-4xl space-y-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-dark">Sin stock y avisos</h1>
         <p className="text-sm text-dark-3 mt-1">
@@ -90,7 +90,7 @@ export default async function SinStockPage() {
         <p className="text-sm text-dark-3 mb-4">
           Si lo activás, se muestra <strong>todo</strong> el catálogo aunque no tenga stock. Si no, solo los productos de la lista de abajo.
         </p>
-        <form action={setShowAllWithoutStockAction} className="flex items-center gap-3">
+        <form action={setShowAllWithoutStockAction} className="flex flex-wrap items-center gap-3">
           <select
             name="show_all"
             defaultValue={String(showAll)}
@@ -119,9 +119,9 @@ export default async function SinStockPage() {
         {(visibleRows ?? []).length > 0 ? (
           <ul className="divide-y divide-gray-3">
             {(visibleRows ?? []).map((p) => (
-              <li key={p.id} className="px-5 py-3 flex items-center gap-4">
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-dark truncate">{p.name}</p>
+              <li key={p.id} className="px-4 sm:px-5 py-3 flex flex-wrap items-center gap-2 sm:gap-4">
+                <div className="flex-1 min-w-[60%] sm:min-w-0">
+                  <p className="text-sm font-medium text-dark break-words sm:truncate">{p.name}</p>
                   <p className="text-xs text-dark-4">
                     Stock: {p.stock ?? 0}{!p.active ? ' · Producto inactivo (no se muestra)' : ''}
                   </p>
@@ -140,7 +140,7 @@ export default async function SinStockPage() {
         ) : (
           <p className="px-5 py-4 text-sm text-dark-4">Todavía no elegiste ningún producto.</p>
         )}
-        <form action={addVisibleProductAction} className="px-5 py-4 border-t border-gray-3 flex items-center gap-3">
+        <form action={addVisibleProductAction} className="px-4 sm:px-5 py-4 border-t border-gray-3 flex flex-col sm:flex-row sm:items-center gap-3">
           <ProductPicker name="product_id" valueField="id" emptyLabel="Buscar producto para agregar…" />
           <button type="submit" className="bg-blue text-dark text-sm font-semibold px-5 py-2 rounded-lg hover:bg-blue-dark ease-out duration-200 whitespace-nowrap">
             Agregar
@@ -172,61 +172,47 @@ export default async function SinStockPage() {
         ) : alerts.length === 0 ? (
           <p className="px-5 py-4 text-sm text-dark-4">Todavía nadie pidió aviso.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-1 text-xs text-dark-4 uppercase">
-                <tr>
-                  <th className="text-left px-5 py-2 font-medium">Producto</th>
-                  <th className="text-left px-3 py-2 font-medium">Cliente</th>
-                  <th className="text-left px-3 py-2 font-medium">Fecha</th>
-                  <th className="px-3 py-2" />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-3">
-                {alerts.map((a) => {
-                  const link = notifyLink(a)
-                  const stock = a.products?.stock ?? 0
-                  return (
-                    <tr key={a.id} className={a.notified ? 'opacity-50' : ''}>
-                      <td className="px-5 py-2.5 align-top">
-                        <p className="font-medium text-dark">{a.products?.name ?? 'Producto eliminado'}</p>
-                        <p className={`text-xs ${stock > 0 ? 'text-green font-medium' : 'text-dark-4'}`}>
-                          {stock > 0 ? `¡Hay stock! (${stock})` : 'Sin stock'}
-                        </p>
-                      </td>
-                      <td className="px-3 py-2.5 align-top">
-                        <p className="text-dark">{a.customer_name || '—'}</p>
-                        <p className="text-xs text-dark-4 break-all">{a.contact}</p>
-                      </td>
-                      <td className="px-3 py-2.5 align-top text-xs text-dark-4 whitespace-nowrap">
-                        {new Date(a.created_at).toLocaleDateString('es-PY')}
-                      </td>
-                      <td className="px-3 py-2.5 align-top">
-                        <div className="flex items-center justify-end gap-2">
-                          {link && !a.notified && (
-                            <a href={link} target="_blank" rel="noopener noreferrer"
-                              className="text-xs bg-blue text-dark font-semibold rounded-lg px-2.5 py-1 hover:bg-blue-dark ease-out duration-200">
-                              Avisar
-                            </a>
-                          )}
-                          <form action={markAlertNotifiedAction.bind(null, a.id, !a.notified)}>
-                            <button type="submit" className="text-xs text-dark-3 hover:text-dark border border-gray-3 rounded-lg px-2.5 py-1 whitespace-nowrap ease-out duration-200">
-                              {a.notified ? 'Marcar pendiente' : 'Marcar avisado'}
-                            </button>
-                          </form>
-                          <form action={deleteAlertAction.bind(null, a.id)}>
-                            <button type="submit" className="text-xs text-red border border-red/20 rounded-lg px-2.5 py-1 ease-out duration-200">
-                              Eliminar
-                            </button>
-                          </form>
-                        </div>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <ul className="divide-y divide-gray-3">
+            {alerts.map((a) => {
+              const link = notifyLink(a)
+              const stock = a.products?.stock ?? 0
+              return (
+                <li key={a.id} className={`px-4 sm:px-5 py-3 flex flex-col md:flex-row md:items-start gap-2 md:gap-4 text-sm ${a.notified ? "opacity-50" : ""}`}>
+                  <div className="md:w-2/5 min-w-0">
+                    <p className="font-medium text-dark break-words">{a.products?.name ?? "Producto eliminado"}</p>
+                    <p className={`text-xs ${stock > 0 ? "text-green font-medium" : "text-dark-4"}`}>
+                      {stock > 0 ? `¡Hay stock! (${stock})` : "Sin stock"}
+                    </p>
+                  </div>
+                  <div className="md:flex-1 min-w-0">
+                    <p className="text-dark">
+                      {a.customer_name || "—"}
+                      <span className="text-xs text-dark-4 ml-2">{new Date(a.created_at).toLocaleDateString("es-PY")}</span>
+                    </p>
+                    <p className="text-xs text-dark-4 break-all">{a.contact}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                    {link && !a.notified && (
+                      <a href={link} target="_blank" rel="noopener noreferrer"
+                        className="text-xs bg-blue text-dark font-semibold rounded-lg px-3 py-1.5 hover:bg-blue-dark ease-out duration-200">
+                        Avisar
+                      </a>
+                    )}
+                    <form action={markAlertNotifiedAction.bind(null, a.id, !a.notified)}>
+                      <button type="submit" className="text-xs text-dark-3 hover:text-dark border border-gray-3 rounded-lg px-3 py-1.5 whitespace-nowrap ease-out duration-200">
+                        {a.notified ? "Marcar pendiente" : "Marcar avisado"}
+                      </button>
+                    </form>
+                    <form action={deleteAlertAction.bind(null, a.id)}>
+                      <button type="submit" className="text-xs text-red border border-red/20 rounded-lg px-3 py-1.5 ease-out duration-200">
+                        Eliminar
+                      </button>
+                    </form>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         )}
       </div>
     </div>

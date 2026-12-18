@@ -19,7 +19,7 @@ export default async function ProductoEditPage({ params }: { params: Promise<{ i
   const specs = (p.additional_information as { name: string; description: string }[]) ?? []
 
   return (
-    <div className="p-8 max-w-2xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-2xl">
       <div className="flex items-center gap-3 mb-6">
         <Link href="/admin/productos" className="text-sm text-dark-3 hover:text-dark ease-out duration-200">
           ← Productos
@@ -37,7 +37,7 @@ export default async function ProductoEditPage({ params }: { params: Promise<{ i
       {/* Datos de AsCont (solo lectura) */}
       <div className="bg-gray-1 rounded-xl border border-gray-3 p-5 mb-6">
         <p className="text-xs font-semibold text-dark-4 uppercase tracking-wide mb-3">Datos de AsCont (solo lectura)</p>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
           {[
             ['Categoría', cat?.name ?? '—'],
             ['SKU', p.ascont_barcode ?? '—'],
@@ -69,7 +69,7 @@ export default async function ProductoEditPage({ params }: { params: Promise<{ i
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-dark mb-1.5">Estado</label>
             <select name="active" defaultValue={String(p.active ?? true)}

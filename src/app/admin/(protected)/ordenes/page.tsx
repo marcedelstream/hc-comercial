@@ -17,7 +17,7 @@ export default async function OrdenesPage() {
     .limit(100)
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <h1 className="text-2xl font-bold text-dark mb-1">Órdenes</h1>
       <p className="text-sm text-dark-3 mb-7">Pedidos recibidos a través del checkout.</p>
 
@@ -25,7 +25,7 @@ export default async function OrdenesPage() {
         {!orders || orders.length === 0 ? (
           <p className="px-6 py-8 text-sm text-dark-4">No hay órdenes registradas aún.</p>
         ) : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
             <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
               <tr>
                 {['N° Orden', 'Cliente', 'Teléfono', 'Dpto.', 'Total', 'Estado', 'Fecha', ''].map(h => (
@@ -60,7 +60,7 @@ export default async function OrdenesPage() {
                 )
               })}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </div>

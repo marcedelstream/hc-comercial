@@ -51,9 +51,9 @@ const HeroCarousal = ({ sliders }: { sliders: any[] }) => {
               </Link>
             </div>
 
-            <div className="w-1/2 flex items-center justify-center min-h-[200px] sm:min-h-[300px]">
+            <div className="w-full sm:w-1/2 flex items-center justify-center min-h-[200px] sm:min-h-[300px]">
               {slider?.sliderImage ? (
-                <div className="relative w-[200px] h-[220px] sm:w-[280px] sm:h-[300px]">
+                <div className="relative w-full max-w-[260px] h-[220px] sm:w-[280px] sm:max-w-none sm:h-[300px]">
                   <Image
                     src={slider.sliderImage}
                     alt={slider?.product?.title ?? "Banner"}

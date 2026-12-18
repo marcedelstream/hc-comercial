@@ -25,9 +25,9 @@ export default async function ProtectedLayout({ children }: { children: React.Re
   if (!user) redirect('/admin/login')
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="lg:flex min-h-screen bg-gray-100">
       <AdminSidebar userEmail={user.email ?? ''} />
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 min-w-0 overflow-auto">
         {children}
       </main>
     </div>

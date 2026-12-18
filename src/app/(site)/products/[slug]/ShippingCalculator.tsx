@@ -30,7 +30,7 @@ export default function ShippingCalculator() {
         <select
           value={selectedDept}
           onChange={(e) => { setSelectedDept(e.target.value); setShowResult(false); }}
-          className="flex-1 border border-gray-3 rounded-lg px-3 py-2 text-sm text-dark bg-white focus:outline-none focus:border-blue"
+          className="flex-1 min-w-0 border border-gray-3 rounded-lg px-3 py-2 text-sm text-dark bg-white focus:outline-none focus:border-blue"
         >
           <option value="">-- Seleccioná un departamento --</option>
           {departamentosParaguay.map((d) => (
@@ -43,14 +43,14 @@ export default function ShippingCalculator() {
         <button
           onClick={handleCalculate}
           disabled={!selectedDept}
-          className="px-4 py-2 bg-dark text-white text-sm font-semibold rounded-lg hover:bg-dark-2 ease-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="shrink-0 px-4 py-2 bg-dark text-white text-sm font-semibold rounded-lg hover:bg-dark-2 ease-out duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Calcular
         </button>
       </div>
 
       {showResult && dept && (
-        <div className="mt-3 p-3 bg-blue rounded-lg flex items-center justify-between">
+        <div className="mt-3 p-3 bg-blue rounded-lg flex flex-wrap items-center justify-between gap-1">
           <span className="text-sm font-medium text-dark">
             Costo estimado a <strong>{dept.nombre}</strong>:
           </span>

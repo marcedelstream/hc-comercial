@@ -8,7 +8,7 @@ export default async function TestimoniosPage() {
     .order('created_at', { ascending: false })
 
   return (
-    <div className="p-8 max-w-4xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl">
       <h1 className="text-2xl font-bold text-dark mb-1">Testimonios</h1>
       <p className="text-sm text-dark-3 mb-7">Administrá los testimonios que aparecen en la página principal.</p>
 

@@ -57,7 +57,7 @@ export default async function DashboardPage() {
   ]
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <h1 className="text-2xl font-bold text-dark mb-1">Dashboard</h1>
       <p className="text-sm text-dark-3 mb-7">Resumen general de HC Comercial</p>
 
@@ -90,7 +90,7 @@ export default async function DashboardPage() {
         {recentOrders.length === 0 ? (
           <p className="px-6 py-8 text-sm text-dark-4">No hay órdenes aún.</p>
         ) : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
             <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
               <tr>
                 {['N° Orden', 'Cliente', 'Total', 'Estado', 'Fecha'].map(h => (
@@ -114,7 +114,7 @@ export default async function DashboardPage() {
                 )
               })}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </div>

@@ -13,7 +13,7 @@ export default async function CategoriasPage() {
   }
 
   return (
-    <div className="p-8 max-w-2xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-2xl">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-dark">Categorías</h1>
         <p className="text-sm text-dark-3 mt-1">
@@ -47,7 +47,7 @@ export default async function CategoriasPage() {
             Sin categorías. Sincronizá con AsCont o agregá una manualmente.
           </div>
         ) : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
             <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
               <tr>
                 <th className="px-5 py-3 text-left">Nombre</th>
@@ -87,7 +87,7 @@ export default async function CategoriasPage() {
                 )
               })}
             </tbody>
-          </table>
+          </table></div>
         )}
       </div>
     </div>

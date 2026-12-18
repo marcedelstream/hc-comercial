@@ -52,13 +52,13 @@ export default async function ProductosPage({
   const thRightClass = 'px-5 py-3 text-right cursor-pointer select-none hover:text-dark transition-colors'
 
   return (
-    <div className="p-8">
-      <div className="mb-6 flex items-start justify-between gap-4">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-dark">Productos</h1>
           <p className="text-sm text-dark-3 mt-1">Sincronizados desde AsCont. Editá destacados, precios de oferta y visibilidad.</p>
         </div>
-        <form method="GET" action="/admin/productos" className="flex gap-2">
+        <form method="GET" action="/admin/productos" className="flex gap-2 w-full sm:w-auto">
           <input type="hidden" name="sort" value={sort} />
           <input type="hidden" name="order" value={order} />
           <input
@@ -66,7 +66,7 @@ export default async function ProductosPage({
             name="search"
             defaultValue={search}
             placeholder="Buscar producto..."
-            className="border border-gray-3 rounded-lg px-3 py-2 text-sm text-dark focus:outline-none focus:border-blue w-52"
+            className="border border-gray-3 rounded-lg px-3 py-2 text-sm text-dark focus:outline-none focus:border-blue w-full sm:w-52 min-w-0"
           />
           <button type="submit" className="px-4 py-2 bg-blue text-dark text-sm font-semibold rounded-lg hover:bg-blue-dark ease-out duration-200">
             Buscar
@@ -85,7 +85,7 @@ export default async function ProductosPage({
           </div>
         ) : (
           <>
-            <table className="w-full text-sm">
+            <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
               <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
                 <tr>
                   <th className={thClass}>
@@ -140,7 +140,7 @@ export default async function ProductosPage({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
 
             {totalPages > 1 && (
               <div className="flex items-center justify-between px-5 py-4 border-t border-gray-3 bg-gray-1">

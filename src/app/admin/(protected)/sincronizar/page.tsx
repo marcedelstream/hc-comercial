@@ -15,7 +15,7 @@ export default async function SincronizarPage() {
   const last = await getLastSync()
 
   return (
-    <div className="p-8 max-w-2xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-2xl">
       <h1 className="text-2xl font-bold text-dark mb-1">Sincronizar con AsCont</h1>
       <p className="text-sm text-dark-3 mb-7">
         Actualiza precios, stock y productos desde el sistema de gestión del cliente.

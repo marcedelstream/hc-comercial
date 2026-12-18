@@ -28,7 +28,7 @@ export default async function OrdenDetailPage({ params }: { params: Promise<{ id
   )
 
   return (
-    <div className="p-8 max-w-3xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
       <div className="flex items-center gap-3 mb-6">
         <Link href="/admin/ordenes" className="text-sm text-dark-3 hover:text-dark ease-out duration-200">
           ← Órdenes
@@ -65,7 +65,7 @@ export default async function OrdenDetailPage({ params }: { params: Promise<{ id
         <div className="px-6 py-4 border-b border-gray-3">
           <h2 className="font-semibold text-dark">Productos ({items.length})</h2>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
           <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
             <tr>
               <th className="text-left px-5 py-3">Producto</th>
@@ -88,7 +88,7 @@ export default async function OrdenDetailPage({ params }: { params: Promise<{ id
               <td className="px-5 py-3 text-right font-bold text-dark text-base">₲ {Number(order.total).toLocaleString('es-PY')}</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {/* Estado + acciones */}

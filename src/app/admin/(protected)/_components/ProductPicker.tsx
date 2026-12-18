@@ -110,19 +110,19 @@ export default function ProductPicker({
       {showProductLinks && selected && (
         <Link
           href={`/admin/productos/${selected.id}`}
-          className="text-xs text-dark-3 hover:text-dark border border-gray-3 rounded-lg px-2.5 py-1.5 whitespace-nowrap ease-out duration-200"
+          className="text-xs text-dark-3 hover:text-dark border border-gray-3 rounded-lg px-2 sm:px-2.5 py-1.5 whitespace-nowrap ease-out duration-200"
         >
-          Editar / fotos
+          <span className="hidden sm:inline">Editar / </span>Fotos
         </Link>
       )}
 
       {open && (
         <div
-          className="fixed inset-0 z-[999] bg-dark/50 flex items-start justify-center p-4 pt-[10vh]"
+          className="fixed inset-0 z-[999] bg-dark/50 flex items-end sm:items-start justify-center sm:p-4 sm:pt-[10vh]"
           onClick={() => setOpen(false)}
         >
           <div
-            className="bg-white rounded-xl shadow-2 w-full max-w-lg overflow-hidden"
+            className="bg-white rounded-t-2xl sm:rounded-xl shadow-2 w-full max-w-lg overflow-hidden max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-label="Elegir producto"
@@ -139,11 +139,11 @@ export default function ProductPicker({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Escribí nombre, código o parte del nombre (ej: horno gas)"
-                className="w-full border border-gray-3 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue"
+                className="w-full border border-gray-3 rounded-lg px-3 py-2.5 sm:py-2 text-base sm:text-sm focus:outline-none focus:border-blue"
               />
             </div>
 
-            <ul className="max-h-[50vh] overflow-y-auto divide-y divide-gray-3">
+            <ul className="flex-1 min-h-0 max-h-[60vh] sm:max-h-[50vh] overflow-y-auto overscroll-contain divide-y divide-gray-3">
               {isPending && results.length === 0 && (
                 <li className="px-4 py-3 text-sm text-dark-4">Buscando…</li>
               )}
