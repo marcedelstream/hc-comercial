@@ -18,5 +18,6 @@ export async function runSyncAction() {
   } catch { /* ignore log errors */ }
 
   revalidatePath('/admin/sincronizar')
+  if (result.ok) revalidatePath('/', 'layout') // refresca precios y stock en la tienda
   return result
 }

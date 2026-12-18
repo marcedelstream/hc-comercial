@@ -15,25 +15,29 @@ export default function HeroBannerItem({ bannerItem }: { bannerItem: any }) {
             </h2>
             <p className="text-sm text-dark-3">{bannerItem?.subtitle}</p>
           </div>
-          <div className="pb-6">
-            <p className="font-medium text-dark-4 text-xs mb-1.5 uppercase">
-              Oferta especial
-            </p>
-            <span className="flex flex-col gap-1">
-              <span className="font-bold text-base text-dark">
-                {formatPrice(
-                  bannerItem?.product?.discountedPrice
-                    ? bannerItem?.product?.discountedPrice
-                    : bannerItem?.product?.price
-                )}
-              </span>
-              {bannerItem?.product?.discountedPrice && (
-                <span className="text-xs font-medium line-through text-dark-4">
-                  {formatPrice(bannerItem?.product?.price)}
+          {(bannerItem?.product?.discountedPrice || bannerItem?.product?.price) ? (
+            <div className="pb-6">
+              <p className="font-medium text-dark-4 text-xs mb-1.5 uppercase">
+                Oferta especial
+              </p>
+              <span className="flex flex-col gap-1">
+                <span className="font-bold text-base text-dark">
+                  {formatPrice(
+                    bannerItem?.product?.discountedPrice
+                      ? bannerItem?.product?.discountedPrice
+                      : bannerItem?.product?.price
+                  )}
                 </span>
-              )}
-            </span>
-          </div>
+                {bannerItem?.product?.discountedPrice ? (
+                  <span className="text-xs font-medium line-through text-dark-4">
+                    {formatPrice(bannerItem?.product?.price)}
+                  </span>
+                ) : null}
+              </span>
+            </div>
+          ) : (
+            <div className="pb-6" />
+          )}
         </div>
         <div className="w-1/2 flex items-center justify-center py-4">
           {bannerItem?.bannerImage ? (

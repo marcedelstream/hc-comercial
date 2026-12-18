@@ -7,6 +7,7 @@ import {
   getRelatedProductsFromDB,
   getProductsPaginatedFromDB,
   getProductsOnSaleFromDB,
+  getNewArrivalsFromDB,
 } from '@/lib/storefront-data'
 
 const useDB = !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -20,8 +21,7 @@ export const getProductsIdAndTitle = async () => {
 
 export const getNewArrivalsProduct = async () => {
   if (!useDB) return staticProducts.slice(0, 8)
-  const products = await getAllProductsFromDB()
-  return products.slice(0, 8)
+  return getNewArrivalsFromDB(8)
 }
 
 export const getBestSellingProducts = async () => {

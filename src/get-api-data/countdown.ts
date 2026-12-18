@@ -23,18 +23,20 @@ export const getCountdowns = async () => {
 
   let productTitle: string | undefined
   let productHref: string | undefined
+  let productImage: string | undefined
 
   const productSlug = map['countdown_product_slug']
   if (productSlug) {
     const { data: prod } = await supabaseAdmin
       .from('products')
-      .select('name, slug, categories(slug)')
+      .select('name, slug, images, categories(slug)')
       .eq('slug', productSlug)
       .eq('active', true)
       .single()
 
     if (prod) {
       productTitle = prod.name
+      productImage = ((prod.images as string[] | null) ?? []).filter(Boolean)[0]
       const catSlug = (prod.categories as unknown as { slug: string } | null)?.slug
       productHref = catSlug ? `/${catSlug}/${prod.slug}` : `/products/${prod.slug}`
     }
@@ -46,7 +48,7 @@ export const getCountdowns = async () => {
     subtitle: map['countdown_subtitle'] || staticCountdown.subtitle,
     endDate:  map['countdown_end_date'] || undefined,
     product:  productTitle
-      ? { ...staticCountdown.product, title: productTitle, href: productHref }
+      ? { ...staticCountdown.product, title: productTitle, href: productHref, image: productImage }
       : staticCountdown.product,
   }];
 };

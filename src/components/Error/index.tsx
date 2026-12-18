@@ -28,7 +28,7 @@ const Error = () => {
 
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 px-6 py-3 font-medium text-white duration-200 ease-out rounded-md bg-blue hover:bg-blue-dark"
+                className="inline-flex items-center gap-2 px-6 py-3 font-medium text-dark duration-200 ease-out rounded-md bg-blue hover:bg-blue-dark"
               >
                 <ArrowLeftIcon />
                 Back to Home

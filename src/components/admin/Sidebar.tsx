@@ -12,6 +12,7 @@ const links = [
   { href: '/admin/ordenes',       label: 'Órdenes' },
   { href: '/admin/testimonios',   label: 'Testimonios' },
   { href: '/admin/banners',       label: 'Banners' },
+  { href: '/admin/sin-stock',     label: 'Sin stock y avisos' },
   { href: '/admin/sincronizar',   label: 'Sincronizar' },
   { href: '/admin/configuracion', label: 'Configuración' },
 ]

@@ -4,6 +4,7 @@ import { StaticProduct } from "@/data/staticData";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import StockAlertForm from "./StockAlertForm";
 
 export default function ProductActions({ product }: { product: StaticProduct }) {
   const { addItem, cartDetails } = useCart();
@@ -48,6 +49,16 @@ export default function ProductActions({ product }: { product: StaticProduct }) 
     addItem(cartItem);
     router.push("/checkout");
   };
+
+  // Sin stock: en lugar de comprar, se ofrece "Avisarme cuando haya stock"
+  const numericId = Number(product.id);
+  if (product.quantity < 1 && Number.isFinite(numericId)) {
+    return (
+      <div className="mb-6">
+        <StockAlertForm productId={numericId} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4 mb-6">

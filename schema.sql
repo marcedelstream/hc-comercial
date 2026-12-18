@@ -214,3 +214,15 @@ CREATE POLICY "admin_prices"         ON ascont_prices FOR ALL USING (auth.role()
 CREATE POLICY "admin_stock"          ON ascont_stock_snapshots FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "admin_price_lists"    ON ascont_price_lists FOR ALL USING (auth.role() = 'service_role');
 CREATE POLICY "admin_sync_logs"      ON sync_logs   FOR ALL USING (auth.role() = 'service_role');
+-- ============================================================
+-- AVISOS DE STOCK → ver supabase/migrations/20261218_stock_alerts.sql
+-- ============================================================
+CREATE TABLE IF NOT EXISTS stock_alerts (
+  id             SERIAL PRIMARY KEY,
+  product_id     INTEGER REFERENCES products(id) ON DELETE CASCADE,
+  customer_name  TEXT,
+  contact        TEXT NOT NULL,          -- WhatsApp / teléfono o email
+  notified       BOOLEAN DEFAULT false,
+  notified_at    TIMESTAMPTZ,
+  created_at     TIMESTAMPTZ DEFAULT NOW()
+);

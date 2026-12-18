@@ -9,14 +9,16 @@ import ScrollTopOnMount from "@/app/(site)/products/[slug]/ScrollTopOnMount";
 import ProductImageGallery from "@/app/(site)/[category]/[slug]/ProductImageGallery";
 import Link from "next/link";
 
-export const dynamic = 'force-dynamic'
+// Se guarda en caché y se regenera cada 5 minutos. Los cambios del admin y la
+// sincronización con AsCont la refrescan al instante (revalidatePath).
+export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { slug } = await params
   const product = await getProductBySlug(slug)
   if (!product) return { title: 'Producto no encontrado | HC COMERCIAL' }
 
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hc-comercial.vercel.app'
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hccomercial.com.py'
   const canonicalUrl = `${SITE_URL}/${product.category.slug}/${product.slug}`
   const firstImage =
     product.productVariants?.find((v) => v.isDefault)?.image ||
@@ -67,7 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
   const productImages = (product.productVariants ?? []).map((v) => v.image);
 
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hc-comercial.vercel.app'
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hccomercial.com.py'
   const canonicalUrl = `${SITE_URL}/${product.category.slug}/${product.slug}`
   const firstImage =
     product.productVariants?.find((v) => v.isDefault)?.image ||
@@ -80,7 +82,8 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     name: product.title,
     description: product.shortDescription || product.title,
     sku: product.sku,
-    image: firstImage ? [firstImage] : [],
+    image: productImages.filter(Boolean).length > 0 ? productImages.filter(Boolean) : undefined,
+    ...(product.category.title && { category: product.category.title }),
     url: canonicalUrl,
     brand: {
       '@type': 'Brand',
@@ -88,6 +91,8 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     },
     offers: {
       '@type': 'Offer',
+      url: canonicalUrl,
+      itemCondition: 'https://schema.org/NewCondition',
       priceCurrency: 'PYG',
       price: product.discountedPrice ?? product.price,
       availability: product.quantity > 0
@@ -218,7 +223,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
             <div className="mt-6 p-4 bg-gray-1 rounded-xl border border-gray-3">
               <p className="text-sm text-dark-3 mb-2">¿Tenés consultas sobre este producto?</p>
               <Link
-                href={`https://wa.me/595982800258?text=Hola! Me interesa el producto: ${encodeURIComponent(product.title)}`}
+                href={`https://wa.me/595982800258?text=${encodeURIComponent(`¡Hola! Me interesa el producto: ${product.title}${product.sku ? ` (Cód. ${product.sku})` : ""}\n${canonicalUrl}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-semibold text-dark bg-blue px-5 py-2.5 rounded-lg hover:bg-blue-dark ease-out duration-200"

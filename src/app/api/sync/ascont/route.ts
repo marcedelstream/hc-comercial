@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { fullSync } from '@/lib/ascont-sync'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { revalidatePath } from 'next/cache'
 
 async function logSync(type: string, result: Awaited<ReturnType<typeof fullSync>>) {
   try {
@@ -24,6 +25,7 @@ export async function POST(req: NextRequest) {
   }
 
   const result = await fullSync()
+  if (result.ok) revalidatePath('/', 'layout') // refresca precios y stock en la tienda
   await logSync('full', result)
 
   if (!result.ok) {
@@ -42,6 +44,7 @@ export async function GET(req: NextRequest) {
   }
 
   const result = await fullSync()
+  if (result.ok) revalidatePath('/', 'layout') // refresca precios y stock en la tienda
   await logSync('cron', result)
 
   if (!result.ok) {

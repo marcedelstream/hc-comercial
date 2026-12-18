@@ -149,7 +149,7 @@ export default function CheckoutClient() {
                 Volver al inicio
               </Link>
               <Link
-                href={`https://wa.me/595982800258?text=Hola! Acabo de realizar un pedido.${orderNumber ? " N° " + orderNumber + "." : ""} Nombre: ${encodeURIComponent(form.nombre + " " + form.apellido)}`}
+                href={`https://wa.me/595982800258?text=${encodeURIComponent(`¡Hola! Acabo de realizar un pedido.${orderNumber ? ` N° ${orderNumber}.` : ""} Nombre: ${form.nombre} ${form.apellido}`.trim())}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 py-3 px-8 font-semibold text-white bg-dark hover:bg-dark-2 rounded-lg ease-out duration-200"

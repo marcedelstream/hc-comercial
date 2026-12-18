@@ -7,6 +7,13 @@ export default function CartClient() {
   const { cartDetails, totalPrice, removeItem, incrementItem: incrementQuantity, decrementItem: decrementQuantity } = useCart();
   const items = Object.values(cartDetails ?? {});
 
+  // Mensaje de WhatsApp con el detalle del carrito
+  const whatsappText = [
+    "¡Hola! Quiero hacer un pedido por WhatsApp:",
+    ...items.map((item) => `• ${item.quantity} x ${item.name} — ${formatPrice(item.price * item.quantity)}`),
+    `Total: ${formatPrice(totalPrice ?? 0)}`,
+  ].join("\n");
+
   if (items.length === 0) {
     return (
       <main className="pt-8 pb-20">
@@ -154,7 +161,7 @@ export default function CartClient() {
               </Link>
 
               <Link
-                href={`https://wa.me/595982800258?text=Hola! Quiero hacer un pedido por WhatsApp.`}
+                href={`https://wa.me/595982800258?text=${encodeURIComponent(whatsappText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full mt-3 py-3 font-semibold text-white bg-dark hover:bg-dark-2 rounded-xl ease-out duration-200 text-sm"

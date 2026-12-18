@@ -1,6 +1,10 @@
 ﻿import { Metadata } from 'next'
 import Home from "@/components/Home";
 
+// Se guarda en caché y se regenera cada 5 minutos. Los cambios del admin y la
+// sincronización con AsCont la refrescan al instante (revalidatePath).
+export const revalidate = 300
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hccomercial.com.py'
 
 export const metadata: Metadata = {
