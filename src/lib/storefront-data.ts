@@ -269,6 +269,7 @@ export async function getHeroSlidersFromDB(): Promise<StaticHeroSlider[]> {
     .eq('active', true)
     .eq('type', 'slider')
     .order('order_index')
+    .order('id')
 
   return (data ?? []).map((b, i) => ({
     id:           b.id ?? i + 1,
@@ -314,6 +315,7 @@ export async function getHeroBannersFromDB(): Promise<StaticHeroBanner[]> {
     .eq('active', true)
     .eq('type', 'hero_banner')
     .order('order_index')
+    .order('id')
 
   const banners = data ?? []
   if (banners.length === 0) return []
@@ -387,6 +389,7 @@ export async function getPromoBannersFromDB(): Promise<StaticHeroBanner[]> {
     .eq('active', true)
     .eq('type', 'banner')
     .order('order_index')
+    .order('id')
 
   return (data ?? []).map((b) => ({
     id:          b.id,

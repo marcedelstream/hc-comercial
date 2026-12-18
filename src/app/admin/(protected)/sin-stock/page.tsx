@@ -140,7 +140,7 @@ export default async function SinStockPage() {
         ) : (
           <p className="px-5 py-4 text-sm text-dark-4">Todavía no elegiste ningún producto.</p>
         )}
-        <form action={addVisibleProductAction} className="px-4 sm:px-5 py-4 border-t border-gray-3 flex flex-col sm:flex-row sm:items-center gap-3">
+        <form key={(visibleRows ?? []).map((p) => p.id).join(",")} action={addVisibleProductAction} className="px-4 sm:px-5 py-4 border-t border-gray-3 flex flex-col sm:flex-row sm:items-center gap-3">
           <ProductPicker name="product_id" valueField="id" emptyLabel="Buscar producto para agregar…" />
           <button type="submit" className="bg-blue text-dark text-sm font-semibold px-5 py-2 rounded-lg hover:bg-blue-dark ease-out duration-200 whitespace-nowrap">
             Agregar

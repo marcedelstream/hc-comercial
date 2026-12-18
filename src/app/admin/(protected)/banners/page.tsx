@@ -51,7 +51,7 @@ async function getCountdownSettings() {
 
 export default async function BannersPage() {
   const [{ data: banners }, countdown, newArrivalIds, { data: newestProducts }] = await Promise.all([
-    supabaseAdmin.from('banners').select('*').order('type').order('order_index'),
+    supabaseAdmin.from('banners').select('*').order('type').order('order_index').order('id'),
     getCountdownSettings(),
     getNewArrivalIds(),
     supabaseAdmin.from('products').select('id').eq('active', true).gt('stock', 0)
