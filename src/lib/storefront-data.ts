@@ -268,7 +268,7 @@ export async function getCategoryBySlugFromDB(slug: string): Promise<StaticCateg
   return data ? mapCategory(data) : null
 }
 
-// IDs de categorías ocultas en la tienda (site_settings.hidden_category_ids, desde /admin/categorias).
+// IDs de categorías ocultas en la página principal (site_settings.hidden_category_ids, desde /admin/categorias).
 // Se guardan las ocultas y no se usa categories.active, porque al desactivar una categoría
 // sus productos se quedan sin categoría y se rompen sus links.
 export async function getVisibleCategoriesFromDB(): Promise<StaticCategory[]> {

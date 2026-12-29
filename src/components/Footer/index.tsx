@@ -1,4 +1,4 @@
-import { CallIcon, EmailIcon, MapIcon } from "@/assets/icons";
+import { CallIcon, MapIcon } from "@/assets/icons";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -46,16 +46,6 @@ const Footer = () => {
                 >
                   <CallIcon className="fill-blue" width={24} height={24} />
                   +595 982 800 258
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  href="mailto:ventas@hccomercial.com.py"
-                  className="flex items-center gap-4.5 text-base hover:text-blue"
-                >
-                  <EmailIcon className="fill-blue" width={24} height={24} />
-                  ventas@hccomercial.com.py
                 </Link>
               </li>
             </ul>

@@ -50,8 +50,8 @@ export default async function CategoriasPage() {
       {allIds.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <p className="text-sm text-dark-3">
-            <strong className="text-dark">{allIds.filter((id) => !hiddenIds.has(id)).length} de {allIds.length}</strong> categorías visibles en la tienda.
-            Ocultar una categoría no oculta sus productos.
+            <strong className="text-dark">{allIds.filter((id) => !hiddenIds.has(id)).length} de {allIds.length}</strong> categorías visibles en la página principal.
+            Las ocultas siguen en la tienda y en el buscador, con sus productos.
           </p>
           <div className="flex gap-2">
             <form action={setAllCategoriesVisibleAction.bind(null, allIds, true)}>
@@ -78,7 +78,7 @@ export default async function CategoriasPage() {
                 <th className="px-5 py-3 text-left">Nombre</th>
                 <th className="px-5 py-3 text-left">Slug</th>
                 <th className="px-5 py-3 text-center">Productos</th>
-                <th className="px-5 py-3 text-center">En la tienda</th>
+                <th className="px-5 py-3 text-center">En la página principal</th>
                 <th className="px-5 py-3"></th>
               </tr>
             </thead>

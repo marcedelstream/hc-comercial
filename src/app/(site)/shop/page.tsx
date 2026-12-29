@@ -1,5 +1,5 @@
 ﻿import { getProductsPaginated } from "@/get-api-data/product";
-import { getCategories, getVisibleCategories } from "@/get-api-data/category";
+import { getCategories } from "@/get-api-data/category";
 import { formatPrice } from "@/utils/formatePrice";
 import Link from "next/link";
 
@@ -69,7 +69,7 @@ export default async function ShopPage({
 
   const [{ products, total }, categories] = await Promise.all([
     getProductsPaginated({ page, limit: LIMIT, category, minPrice, maxPrice, search }),
-    getVisibleCategories(),
+    getCategories(),
   ])
 
   const totalPages = Math.ceil(total / LIMIT)

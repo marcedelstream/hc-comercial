@@ -39,7 +39,7 @@ export async function setCategoryImageAction(id: number, imageUrl: string | null
   return {}
 }
 
-// Mostrar u ocultar categorías en la tienda (site_settings.hidden_category_ids)
+// Mostrar u ocultar categorías en la página principal (site_settings.hidden_category_ids)
 export async function setCategoryVisibleAction(ids: number[], visible: boolean): Promise<{ error?: string }> {
   const { data, error: readError } = await supabaseAdmin
     .from('site_settings')

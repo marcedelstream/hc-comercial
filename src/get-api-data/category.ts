@@ -9,7 +9,7 @@ export const getCategories = async () => {
   return getCategoriesFromDB()
 }
 
-// Solo las categorías que el panel muestra en la tienda
+// Solo las categorías que el panel muestra en la página principal
 export const getVisibleCategories = async () => {
   if (!useDB) return staticCategories
   return getVisibleCategoriesFromDB()

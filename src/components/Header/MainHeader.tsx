@@ -8,6 +8,7 @@ import MobileMenu from "./MobileMenu";
 import DesktopMenu from "./DesktopMenu";
 import { CartIcon, MenuIcon, CloseIcon } from "./icons";
 import SearchModal from "./SearchModal";
+import { MapIcon } from "@/assets/icons";
 
 type IProps = {
   headerData?: any | null;
@@ -64,17 +65,32 @@ const MainHeader = ({ headerData }: IProps) => {
         {/* Header Principal: logo + menú + buscador + carrito */}
         <div className="px-4 mx-auto max-w-7xl sm:px-6 xl:px-0">
           <div className="flex items-center justify-between gap-4">
-            {/* Logo */}
-            <Link className="block shrink-0 py-2" href="/">
-              <Image
-                src="/hc-comercial-logo.png"
-                alt="HC COMERCIAL"
-                width={170}
-                height={110}
-                className="h-18 xl:h-24 w-auto object-contain"
-                priority
-              />
-            </Link>
+            {/* Logo + dirección del local */}
+            <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+              <Link className="block shrink-0 py-2" href="/">
+                <Image
+                  src="/hc-comercial-logo.png"
+                  alt="HC COMERCIAL"
+                  width={170}
+                  height={110}
+                  className="h-18 xl:h-24 w-auto object-contain"
+                  priority
+                />
+              </Link>
+              <a
+                href="https://maps.app.goo.gl/UsnHsPBwhEU16GnN6"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Av. Dr. Fernando de la Mora esq. Ybapuru, Asunción. Cómo llegar en Google Maps"
+                className="flex items-center gap-1.5 min-w-0 text-dark hover:underline"
+              >
+                <MapIcon className="hidden sm:block shrink-0 fill-dark" width={20} height={20} />
+                <span className="text-[11px] sm:text-xs leading-tight">
+                  <span className="block font-semibold">Av. Dr. Fernando de la Mora</span>
+                  <span className="block">esq. Ybapuru, Asunción</span>
+                </span>
+              </a>
+            </div>
 
             {/* Menú Desktop + Buscador + Carrito (lado derecho) */}
             <div className="hidden xl:flex items-center gap-4">

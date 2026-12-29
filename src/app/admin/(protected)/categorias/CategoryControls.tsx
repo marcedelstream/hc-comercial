@@ -75,7 +75,7 @@ export function CategoryVisible({ id, name, visible }: { id: number; name: strin
         type="button"
         role="switch"
         aria-checked={visible}
-        aria-label={`Mostrar ${name} en la tienda`}
+        aria-label={`Mostrar ${name} en la página principal`}
         disabled={isPending}
         onClick={() => {
           setError('')
