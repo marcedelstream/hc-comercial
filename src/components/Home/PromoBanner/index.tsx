@@ -8,15 +8,15 @@ interface Props {
 // ── Fallback hardcodeado ──────────────────────────────────────────────────────
 
 const LargeBannerFallback = () => (
-  <div className="relative z-1 overflow-hidden rounded-2xl bg-dark py-12.5 lg:py-17.5 xl:py-22.5 px-4 sm:px-7.5 lg:px-14 xl:px-19 mb-7.5">
-    <div className="max-w-[320px] w-full relative z-10">
-      <span className="block mb-3 text-xl font-medium text-blue">
+  <div className="grid items-center gap-8 overflow-hidden rounded-2xl bg-gray-2 py-10 xl:py-15 px-4 sm:grid-cols-2 sm:px-7.5 lg:px-14 xl:px-19 mb-7.5">
+    <div className="max-w-[420px] w-full">
+      <span className="block mb-3 text-xl font-medium text-dark-3">
         Cámara Frigorífica CF-8m3
       </span>
-      <h2 className="mb-5 text-xl font-semibold lg:text-heading-4 xl:text-heading-3 text-white">
+      <h2 className="mb-5 text-xl font-semibold lg:text-heading-4 xl:text-heading-3 text-dark">
         HASTA 8% DE DESCUENTO
       </h2>
-      <p className="text-gray-4">
+      <p className="text-dark-3">
         Conservación profesional para carnes, lácteos y frescos. Paneles de alta eficiencia con alarma de temperatura incluida.
       </p>
       <Link
@@ -26,8 +26,8 @@ const LargeBannerFallback = () => (
         Ver producto
       </Link>
     </div>
-    <div className="absolute bottom-0 right-4 lg:right-26 -z-1 hidden sm:flex items-end justify-center">
-      <div className="bg-gray-7 rounded-t-xl flex flex-col items-center justify-center w-[300px] h-[260px]">
+    <div className="flex items-center justify-center">
+      <div className="bg-gray-3 rounded-xl flex flex-col items-center justify-center w-full max-w-[300px] h-[260px]">
         <svg className="text-gray-5 mb-2" width="56" height="56" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
@@ -71,12 +71,12 @@ const SmallBannersFallback = () => (
 // ── Banners desde DB ──────────────────────────────────────────────────────────
 
 const LargeBannerDB = ({ banner }: { banner: StaticHeroBanner }) => (
-  <div className="relative z-1 overflow-hidden rounded-2xl bg-dark py-12.5 lg:py-17.5 xl:py-22.5 px-4 sm:px-7.5 lg:px-14 xl:px-19 mb-7.5">
-    <div className="max-w-[320px] w-full relative z-10">
-      <span className="block mb-3 text-xl font-medium text-blue">
+  <div className="grid items-center gap-8 overflow-hidden rounded-2xl bg-gray-2 py-10 xl:py-15 px-4 sm:grid-cols-2 sm:px-7.5 lg:px-14 xl:px-19 mb-7.5">
+    <div className="max-w-[420px] w-full">
+      <span className="block mb-3 text-xl font-medium text-dark-3">
         {banner.bannerName}
       </span>
-      <h2 className="mb-5 text-xl font-semibold lg:text-heading-4 xl:text-heading-3 text-white">
+      <h2 className="mb-5 text-xl font-semibold lg:text-heading-4 xl:text-heading-3 text-dark">
         {banner.subtitle}
       </h2>
       {banner.product.slug && (
@@ -89,9 +89,9 @@ const LargeBannerDB = ({ banner }: { banner: StaticHeroBanner }) => (
       )}
     </div>
     {banner.bannerImage && (
-      <div className="absolute bottom-0 right-4 lg:right-26 -z-1 hidden sm:flex items-end justify-center">
+      <div className="flex items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={banner.bannerImage} alt={banner.bannerName} className="h-[260px] w-auto object-contain rounded-t-xl" />
+        <img src={banner.bannerImage} alt={banner.bannerName} className="object-contain w-full h-[220px] sm:h-[320px]" />
       </div>
     )}
   </div>

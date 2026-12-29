@@ -20,8 +20,8 @@ const HeroCarousal = ({ sliders }: { sliders: any[] }) => {
     >
       {sliders?.map((slider: any, key: number) => (
         <SwiperSlide key={key}>
-          <div className="flex flex-col-reverse items-center pt-6 sm:pt-0 sm:flex-row">
-            <div className="max-w-[394px] py-10 sm:py-15 lg:py-24.5 pl-4 sm:pl-7.5 lg:pl-12.5">
+          <div className="flex flex-col-reverse items-center pt-6 sm:pt-0 sm:flex-row sm:justify-between">
+            <div className="w-full sm:w-1/2 max-w-[520px] py-10 sm:py-15 lg:py-24.5 px-4 sm:pr-0 sm:pl-7.5 lg:pl-19">
               {slider?.discountRate > 0 && (
                 <div className="flex items-center gap-4 mb-5">
                   <span className="block font-semibold text-heading-3 sm:text-[58px] text-blue">
@@ -33,7 +33,7 @@ const HeroCarousal = ({ sliders }: { sliders: any[] }) => {
                 </div>
               )}
 
-              <h1 className="mb-3 text-xl font-semibold text-dark sm:text-3xl">
+              <h1 className="mb-3 text-xl font-semibold text-dark sm:text-3xl xl:text-heading-3">
                 <Link href={slider?.product?.slug?.startsWith('/') ? slider.product.slug : `/products/${slider?.product?.slug}`}>
                   {slider?.product?.title}
                 </Link>
@@ -53,7 +53,7 @@ const HeroCarousal = ({ sliders }: { sliders: any[] }) => {
 
             <div className="w-full sm:w-1/2 flex items-center justify-center min-h-[200px] sm:min-h-[300px]">
               {slider?.sliderImage ? (
-                <div className="relative w-full max-w-[260px] h-[220px] sm:w-[280px] sm:max-w-none sm:h-[300px]">
+                <div className="relative w-full max-w-[260px] h-[220px] sm:w-[280px] sm:max-w-none sm:h-[300px] lg:w-[420px] lg:h-[380px] xl:w-[520px] xl:h-[420px]">
                   <Image
                     src={slider.sliderImage}
                     alt={slider?.product?.title ?? "Banner"}

@@ -28,6 +28,8 @@ export type StaticProduct = {
   offers: string[];
   sku: string;
   additionalInformation: { name: string; description: string }[];
+  videoId?: string | null;
+  specsTitle?: string | null;
 };
 
 export type StaticCategory = {
@@ -58,6 +60,8 @@ export type StaticHeroBanner = {
   subtitle: string;
   bannerImage: string;
   updatedAt: string;
+  /** false = precio de lista: no se rotula como "Oferta especial" */
+  isOffer?: boolean;
   product: {
     price: number;
     discountedPrice: number | null;

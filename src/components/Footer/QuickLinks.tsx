@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const quickLinks = [
-  { id: 1, label: "Política de privacidad", href: "#" },
-  { id: 2, label: "Términos y condiciones", href: "#" },
+  { id: 1, label: "Política de privacidad", href: "/privacidad" },
+  { id: 2, label: "Términos y condiciones", href: "/terminos" },
   { id: 3, label: "Preguntas frecuentes", href: "#" },
-  { id: 4, label: "Contacto", href: "#" },
+  { id: 4, label: "Contacto", href: "/contacto" },
 ];
 
 export default function QuickLinks() {

@@ -7,6 +7,7 @@ import ProductActions from "@/app/(site)/products/[slug]/ProductActions";
 import ShippingCalculator from "@/app/(site)/products/[slug]/ShippingCalculator";
 import ScrollTopOnMount from "@/app/(site)/products/[slug]/ScrollTopOnMount";
 import ProductImageGallery from "@/app/(site)/[category]/[slug]/ProductImageGallery";
+import { DEFAULT_SPECS_TITLE } from "@/lib/product-extra";
 import Link from "next/link";
 
 // Se guarda en caché y se regenera cada 5 minutos. Los cambios del admin y la
@@ -67,6 +68,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     product.title
   );
 
+  const specsTitle = product.specsTitle || DEFAULT_SPECS_TITLE;
   const productImages = (product.productVariants ?? []).map((v) => v.image);
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hccomercial.com.py'
@@ -152,7 +154,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
         {/* Producto */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Galería de imágenes */}
-          <ProductImageGallery images={productImages} alt={product.title} />
+          <ProductImageGallery images={productImages} alt={product.title} videoId={product.videoId} />
 
           {/* Info */}
           <div>
@@ -201,7 +203,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
             {product.additionalInformation.length > 0 && (
               <div className="block lg:hidden mt-6 border border-gray-3 rounded-xl overflow-hidden">
                 <div className="px-4 py-3 bg-gray-1 border-b border-gray-3">
-                  <h2 className="text-sm font-semibold text-dark uppercase tracking-wide">Especificaciones técnicas</h2>
+                  <h2 className="text-sm font-semibold text-dark uppercase tracking-wide">{specsTitle}</h2>
                 </div>
                 <table className="w-full text-sm">
                   <tbody>
@@ -252,7 +254,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
         {product.additionalInformation.length > 0 && (
           <div className="hidden lg:block bg-white border border-gray-3 rounded-2xl overflow-hidden mb-8">
             <div className="px-6 py-4 border-b border-gray-3">
-              <h2 className="text-xl font-semibold text-dark">Especificaciones técnicas</h2>
+              <h2 className="text-xl font-semibold text-dark">{specsTitle}</h2>
             </div>
             <table className="w-full text-sm">
               <tbody>

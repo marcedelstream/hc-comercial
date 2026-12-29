@@ -2,6 +2,7 @@ import { CallIcon, EmailIcon, MapIcon } from "@/assets/icons";
 import {
   FacebookIcon,
   InstagramIcon,
+  TikTokIcon,
 } from "@/assets/icons/social";
 import Image from "next/image";
 import Link from "next/link";
@@ -78,6 +79,15 @@ const Footer = () => {
               >
                 <span className="sr-only">Instagram</span>
                 <InstagramIcon />
+              </Link>
+              <Link
+                href="https://www.tiktok.com/@hccomercial"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex duration-200 ease-out hover:text-blue"
+              >
+                <span className="sr-only">TikTok</span>
+                <TikTokIcon />
               </Link>
             </div>
           </div>

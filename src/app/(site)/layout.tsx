@@ -25,7 +25,7 @@ export default async function SiteLayout({
           />
           <MainHeader headerData={headerSettingData} />
           <Toaster position="top-center" reverseOrder={false} />
-          <main className="pt-28">{children}</main>
+          <main className="pt-[116px] xl:pt-[140px]">{children}</main>
         </Providers>
 
         <ScrollToTop />

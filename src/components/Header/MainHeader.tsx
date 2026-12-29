@@ -7,7 +7,7 @@ import { menuData } from "./menuData";
 import MobileMenu from "./MobileMenu";
 import DesktopMenu from "./DesktopMenu";
 import { CartIcon, MenuIcon, CloseIcon } from "./icons";
-import SearchBar from "./SearchBar";
+import SearchModal from "./SearchModal";
 
 type IProps = {
   headerData?: any | null;
@@ -61,9 +61,9 @@ const MainHeader = ({ headerData }: IProps) => {
           stickyMenu ? "shadow-sm" : ""
         }`}
       >
-        {/* Header Principal: logo + buscador + menú + carrito */}
+        {/* Header Principal: logo + menú + buscador + carrito */}
         <div className="px-4 mx-auto max-w-7xl sm:px-6 xl:px-0">
-          <div className="flex items-center gap-4 py-3 xl:py-0">
+          <div className="flex items-center justify-between gap-4">
             {/* Logo */}
             <Link className="block shrink-0 py-2" href="/">
               <Image
@@ -71,19 +71,15 @@ const MainHeader = ({ headerData }: IProps) => {
                 alt="HC COMERCIAL"
                 width={170}
                 height={110}
-                className="h-16 w-auto object-contain"
+                className="h-18 xl:h-24 w-auto object-contain"
                 priority
               />
             </Link>
 
-            {/* Buscador — ocupa el espacio del centro */}
-            <div className="flex-1">
-              <SearchBar />
-            </div>
-
-            {/* Menú Desktop + Carrito (lado derecho) */}
+            {/* Menú Desktop + Buscador + Carrito (lado derecho) */}
             <div className="hidden xl:flex items-center gap-4">
               <DesktopMenu menuData={menuData} stickyMenu={stickyMenu} />
+              <SearchModal />
               <button
                 className="relative text-gray-700 transition hover:text-blue focus:outline-none"
                 onClick={handleCartClick}
@@ -96,8 +92,9 @@ const MainHeader = ({ headerData }: IProps) => {
               </button>
             </div>
 
-            {/* Mobile: carrito + hamburger */}
+            {/* Mobile: buscador + carrito + hamburger */}
             <div className="flex xl:hidden items-center gap-2 pr-1">
+              <SearchModal />
               <button
                 className="relative text-gray-700 transition hover:text-blue focus:outline-none p-1.5"
                 onClick={handleCartClick}

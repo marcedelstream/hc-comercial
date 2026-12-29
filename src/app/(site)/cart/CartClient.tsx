@@ -126,7 +126,7 @@ export default function CartClient() {
 
           {/* Resumen */}
           <div className="lg:col-span-1">
-            <div className="bg-white border border-gray-3 rounded-2xl p-6 sticky top-28">
+            <div className="bg-white border border-gray-3 rounded-2xl p-6 sticky top-40">
               <h2 className="text-lg font-semibold text-dark mb-5">Resumen</h2>
 
               <div className="space-y-3 mb-5">

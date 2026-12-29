@@ -1,5 +1,6 @@
 import { cache } from 'react'
 import { supabase } from './supabase-admin'
+import { parseProductExtra, productExtraKey } from './product-extra'
 import type { StaticProduct, StaticCategory, StaticHeroSlider, StaticHeroBanner } from '@/data/staticData'
 
 // ── Mappers ───────────────────────────────────────────────────
@@ -109,7 +110,14 @@ export async function getProductBySlugFromDB(slug: string): Promise<StaticProduc
     .eq('slug', slug)
     .eq('active', true)
     .single()
-  return data ? mapProduct(data) : null
+  if (!data) return null
+
+  const { data: extraRow } = await supabase
+    .from('site_settings')
+    .select('value')
+    .eq('key', productExtraKey(data.id))
+    .maybeSingle()
+  return { ...mapProduct(data), ...parseProductExtra(extraRow?.value) }
 }
 
 export async function getProductByIdFromDB(id: string): Promise<StaticProduct | null> {
@@ -258,6 +266,18 @@ export async function getCategoryBySlugFromDB(slug: string): Promise<StaticCateg
     .eq('active', true)
     .single()
   return data ? mapCategory(data) : null
+}
+
+// IDs de categorías ocultas en la tienda (site_settings.hidden_category_ids, desde /admin/categorias).
+// Se guardan las ocultas y no se usa categories.active, porque al desactivar una categoría
+// sus productos se quedan sin categoría y se rompen sus links.
+export async function getVisibleCategoriesFromDB(): Promise<StaticCategory[]> {
+  const [categories, { data }] = await Promise.all([
+    getCategoriesFromDB(),
+    supabase.from('site_settings').select('value').eq('key', 'hidden_category_ids').maybeSingle(),
+  ])
+  const hidden = new Set(parseIdList(data?.value))
+  return categories.filter((c) => !hidden.has(c.id))
 }
 
 // ── Hero banners ──────────────────────────────────────────────

@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabase-admin'
+import { parseIdList } from './storefront-data'
 
 interface PriceItem {
   preUnidad: number
@@ -181,6 +182,25 @@ export async function fullSync(): Promise<{
 
   const catBySlug = new Map(cats?.map((c) => [c.slug, c.id]) ?? [])
 
+  // Productos cuya categoría se eligió a mano en el panel: se conserva esa categoría
+  const { data: manualRow, error: manualErr } = await supabaseAdmin
+    .from('site_settings')
+    .select('value')
+    .eq('key', 'manual_category_product_ids')
+    .maybeSingle()
+  if (manualErr) return { ok: false, categories: 0, products: 0, error: `Error categorías manuales: ${manualErr.message}` }
+
+  const manualIds = parseIdList(manualRow?.value)
+  const manualCategory = new Map<number, number | null>()
+  for (let i = 0; i < manualIds.length; i += 200) {
+    const { data, error } = await supabaseAdmin
+      .from('products')
+      .select('ascont_prs_ide, category_id')
+      .in('id', manualIds.slice(i, i + 200))
+    if (error) return { ok: false, categories: 0, products: 0, error: `Error categorías manuales: ${error.message}` }
+    for (const p of data ?? []) manualCategory.set(p.ascont_prs_ide, p.category_id)
+  }
+
   // ── 4. Upsert productos (solo campos de AsCont, no toca active/featured/sale_price/images) ──
   const productRows = priceItems.map((item) => {
     const prsIde     = item.prsIde?.prsIde
@@ -202,7 +222,7 @@ export async function fullSync(): Promise<{
       iva_percentage:  ivaPercent,
       stock,
       slug:            generateSlug(name, prsIde),
-      category_id:     catBySlug.get(catSlug) ?? null,
+      category_id:     manualCategory.has(prsIde) ? manualCategory.get(prsIde) ?? null : catBySlug.get(catSlug) ?? null,
       updated_at:      now,
     }
   })

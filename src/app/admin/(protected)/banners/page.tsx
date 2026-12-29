@@ -41,7 +41,7 @@ async function getCountdownSettings() {
   const { data } = await supabaseAdmin
     .from('site_settings')
     .select('key, value')
-    .in('key', ['countdown_title', 'countdown_subtitle', 'countdown_end_date', 'countdown_product_slug'])
+    .in('key', ['countdown_title', 'countdown_subtitle', 'countdown_end_date', 'countdown_product_slug', 'countdown_enabled'])
   const map: Record<string, string> = {}
   for (const row of data ?? []) {
     map[row.key] = typeof row.value === 'string' ? row.value.replace(/^"|"$/g, '') : String(row.value ?? '')
@@ -251,7 +251,7 @@ export default async function BannersPage() {
       <div className="bg-white rounded-xl shadow-1 border border-gray-3 overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-3">
           <h2 className="font-semibold text-dark">Hero Slider</h2>
-          <p className="text-xs text-dark-4 mt-0.5">Banner rotativo grande al inicio de la página. Recomendado: imágenes 1200×500px.</p>
+          <p className="text-xs text-dark-4 mt-0.5">Banner rotativo grande al inicio de la página. La imagen se ve entera, a la derecha del texto. Recomendado: 1000×800px.</p>
         </div>
         {sliders.length > 0 ? <BannerList items={sliders} /> : (
           <p className="px-5 py-4 text-sm text-dark-4">Sin sliders. Agregá uno abajo.</p>
@@ -261,16 +261,17 @@ export default async function BannersPage() {
         </div>
       </div>
 
-      {/* ── Banners Laterales del Hero ───────────────────── */}
+      {/* ── Productos debajo del banner ──────────────────── */}
       <div className="bg-white rounded-xl shadow-1 border border-gray-3 overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-3">
-          <h2 className="font-semibold text-dark">Banners Laterales del Hero</h2>
+          <h2 className="font-semibold text-dark">Cuatro productos debajo del banner</h2>
           <p className="text-xs text-dark-4 mt-0.5">
-            Los <strong>dos paneles pequeños de producto</strong> a la derecha del slider principal. Máx. 2 activos (orden 0 y 1).
+            La fila de <strong>cuatro productos</strong> debajo del banner grande. Se muestran los primeros 4 activos según su orden (0, 1, 2 y 3).
+            Si hay menos de 4, la fila se completa sola con productos destacados.
           </p>
         </div>
         {heroBanners.length > 0 ? <BannerList items={heroBanners} withPrice /> : (
-          <p className="px-5 py-4 text-sm text-dark-4">Sin banners laterales. Agregá uno abajo.</p>
+          <p className="px-5 py-4 text-sm text-dark-4">Sin productos elegidos: se muestran productos destacados. Agregá uno abajo.</p>
         )}
         <div className="px-5 pb-5">
           <AddBannerForm type="hero_banner" />
@@ -317,7 +318,7 @@ export default async function BannersPage() {
         <div className="px-5 py-4 border-b border-gray-3">
           <h2 className="font-semibold text-dark">Banners Promocionales</h2>
           <p className="text-xs text-dark-4 mt-0.5">
-            Sección separada debajo del hero. El primero (orden 0) es el <strong>banner grande oscuro</strong>. Los siguientes (orden 1 y 2) son los <strong>dos banners pequeños</strong>. Máx. 3 activos.
+            Sección separada debajo del hero. El primero (orden 0) es el <strong>producto destacado</strong> (cuadro gris con la imagen centrada). Los siguientes (orden 1 y 2) son los <strong>dos banners pequeños</strong>. Máx. 3 activos.
           </p>
         </div>
         {promos.length > 0 ? <BannerList items={promos} /> : (
@@ -344,11 +345,20 @@ export default async function BannersPage() {
 
       {/* ── Cuenta Regresiva ──────────────────────────────── */}
       <div className="bg-white rounded-xl shadow-1 border border-gray-3 p-5">
-        <h2 className="font-semibold text-dark mb-1">Oferta de Tiempo Ilimitado ⏳</h2>
+        <h2 className="font-semibold text-dark mb-1">Oferta por tiempo limitado ⏳</h2>
         <p className="text-sm text-dark-3 mb-4">
-          Configurá el texto y la fecha de vencimiento del contador de la home.
+          Aparece en la home solo si está activada, tiene un producto asignado y no venció. El día de vencimiento cuenta completo.
         </p>
         <form action={saveCountdownAction} className="space-y-4">
+          <label className="inline-flex items-center gap-2.5 text-sm font-medium text-dark cursor-pointer">
+            <input
+              name="countdown_enabled"
+              type="checkbox"
+              defaultChecked={countdown['countdown_enabled'] !== 'false'}
+              className="w-4 h-4 rounded border-gray-4 text-dark focus:ring-dark"
+            />
+            Mostrar la oferta en la tienda
+          </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-dark-3 mb-1">Título</label>

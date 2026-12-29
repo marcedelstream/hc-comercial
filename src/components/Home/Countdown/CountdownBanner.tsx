@@ -14,23 +14,23 @@ const CountdownBanner = ({ data }: CountdownBannerProps) => {
   return (
     <section className="py-20 overflow-hidden">
       <div className="w-full px-4 mx-auto max-w-7xl sm:px-8 xl:px-0">
-        <div className="relative overflow-hidden z-1 rounded-xl bg-dark p-4 sm:p-7.5 lg:p-10 xl:p-15">
+        <div className="grid items-center gap-8 overflow-hidden rounded-2xl bg-gray-2 p-4 py-8 sm:p-7.5 lg:grid-cols-2 lg:p-10 xl:p-15">
           <div className="max-w-[422px] w-full">
-            <span className="block font-medium text-blue mb-2.5">
+            <span className="block font-medium text-dark-3 mb-2.5">
               {data.subtitle}
             </span>
 
-            <h2 className="mb-3 text-xl font-semibold text-white lg:text-heading-4 xl:text-heading-3">
+            <h2 className="mb-3 text-xl font-semibold text-dark lg:text-heading-4 xl:text-heading-3">
               {data.title}
             </h2>
 
             {data?.product?.title && (
               productHref ? (
-                <Link href={productHref} className="text-base font-normal text-gray-4 hover:text-blue">
+                <Link href={productHref} className="text-base font-normal text-dark-3 underline hover:text-dark">
                   {data.product.title}
                 </Link>
               ) : (
-                <p className="text-base font-normal text-gray-4">
+                <p className="text-base font-normal text-dark-3">
                   {data.product.title}
                 </p>
               )
@@ -46,13 +46,13 @@ const CountdownBanner = ({ data }: CountdownBannerProps) => {
             </Link>
           </div>
 
-          {/* Placeholder decorativo */}
-          <div className="absolute hidden lg:flex right-4 xl:right-33 bottom-4 xl:bottom-14 -z-1 items-center justify-center">
+          {/* Imagen del producto */}
+          <div className="flex items-center justify-center">
             {data?.product?.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={data.product.image} alt={data.product.title ?? ""} className="max-w-[280px] max-h-[260px] object-contain rounded-xl" />
+              <img src={data.product.image} alt={data.product.title ?? ""} className="object-contain w-full h-[220px] sm:h-[320px]" />
             ) : (
-            <div className="bg-gray-7 rounded-xl flex flex-col items-center justify-center w-[200px] h-[220px]">
+            <div className="bg-gray-3 rounded-xl flex flex-col items-center justify-center w-[200px] h-[220px]">
               <svg className="text-gray-5 mb-2" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase-admin'
-import { getStockRule, stockFilter } from '@/lib/storefront-data'
+import { getStockRule, getVisibleCategoriesFromDB, stockFilter } from '@/lib/storefront-data'
 import { staticProducts, staticCategories } from '@/data/staticData'
 
 const useDB = !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   }
 
   const rule = await getStockRule()
-  const [{ data: prods }, { data: cats }] = await Promise.all([
+  const [{ data: prods }, visibleCats] = await Promise.all([
     supabase
       .from('products')
       .select('id, name, slug, price, sale_price, ascont_barcode, categories(name, slug)')
@@ -40,12 +40,7 @@ export async function GET(req: NextRequest) {
       .or(stockFilter(rule))
       .or(`name.ilike.%${q}%,ascont_barcode.ilike.%${q}%`)
       .limit(6),
-    supabase
-      .from('categories')
-      .select('id, name, slug')
-      .eq('active', true)
-      .ilike('name', `%${q}%`)
-      .limit(3),
+    getVisibleCategoriesFromDB(),
   ])
 
   const products = (prods ?? []).map((p) => {
@@ -61,9 +56,10 @@ export async function GET(req: NextRequest) {
     }
   })
 
-  const categories = (cats ?? []).map((c) => ({
-    id: c.id, title: c.name, slug: c.slug,
-  }))
+  const categories = visibleCats
+    .filter((c) => c.title.toLowerCase().includes(q.toLowerCase()))
+    .slice(0, 3)
+    .map((c) => ({ id: c.id, title: c.title, slug: c.slug }))
 
   return NextResponse.json({ products, categories })
 }

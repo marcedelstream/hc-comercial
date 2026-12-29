@@ -304,7 +304,7 @@ export default function CheckoutClient() {
 
               {/* Resumen del pedido */}
               <div className="lg:col-span-1">
-                <div className="bg-white border border-gray-3 rounded-2xl p-6 sticky top-28">
+                <div className="bg-white border border-gray-3 rounded-2xl p-6 sticky top-40">
                   <h2 className="text-lg font-semibold text-dark mb-5">Resumen del pedido</h2>
 
                   <ul className="space-y-3 mb-5 max-h-64 overflow-y-auto">

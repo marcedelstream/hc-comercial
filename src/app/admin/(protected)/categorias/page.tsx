@@ -1,11 +1,17 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { addCategoryAction, deleteCategoryAction } from './actions'
+import { parseIdList } from '@/lib/storefront-data'
+import { addCategoryAction, deleteCategoryAction, setAllCategoriesVisibleAction } from './actions'
+import { CategoryImage, CategoryVisible } from './CategoryControls'
 
 export default async function CategoriasPage() {
-  const [{ data: cats }, { data: prods }] = await Promise.all([
-    supabaseAdmin.from('categories').select('id, name, slug, active').order('name'),
+  const [{ data: cats }, { data: prods }, { data: hiddenRow }] = await Promise.all([
+    supabaseAdmin.from('categories').select('id, name, slug, image_url').order('name'),
     supabaseAdmin.from('products').select('category_id').not('category_id', 'is', null),
+    supabaseAdmin.from('site_settings').select('value').eq('key', 'hidden_category_ids').maybeSingle(),
   ])
+
+  const hiddenIds = new Set(parseIdList(hiddenRow?.value))
+  const allIds = (cats ?? []).map((c) => c.id as number)
 
   const countMap = new Map<number, number>()
   for (const p of prods ?? []) {
@@ -13,7 +19,7 @@ export default async function CategoriasPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-2xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-dark">Categorías</h1>
         <p className="text-sm text-dark-3 mt-1">
@@ -40,6 +46,24 @@ export default async function CategoriasPage() {
         </form>
       </div>
 
+      {/* Mostrar / ocultar todas */}
+      {allIds.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <p className="text-sm text-dark-3">
+            <strong className="text-dark">{allIds.filter((id) => !hiddenIds.has(id)).length} de {allIds.length}</strong> categorías visibles en la tienda.
+            Ocultar una categoría no oculta sus productos.
+          </p>
+          <div className="flex gap-2">
+            <form action={setAllCategoriesVisibleAction.bind(null, allIds, true)}>
+              <button type="submit" className="text-xs text-dark border border-gray-3 bg-white rounded-lg px-3 py-1.5 hover:bg-gray-1">Mostrar todas</button>
+            </form>
+            <form action={setAllCategoriesVisibleAction.bind(null, allIds, false)}>
+              <button type="submit" className="text-xs text-dark border border-gray-3 bg-white rounded-lg px-3 py-1.5 hover:bg-gray-1">Ocultar todas</button>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Lista */}
       <div className="bg-white rounded-xl shadow-1 border border-gray-3 overflow-hidden">
         {!cats || cats.length === 0 ? (
@@ -47,13 +71,14 @@ export default async function CategoriasPage() {
             Sin categorías. Sincronizá con AsCont o agregá una manualmente.
           </div>
         ) : (
-          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]">
+          <div className="overflow-x-auto"><table className="w-full text-sm min-w-[680px]">
             <thead className="bg-gray-1 text-dark-3 text-xs font-semibold uppercase">
               <tr>
+                <th className="px-5 py-3 text-left">Ilustración</th>
                 <th className="px-5 py-3 text-left">Nombre</th>
                 <th className="px-5 py-3 text-left">Slug</th>
                 <th className="px-5 py-3 text-center">Productos</th>
-                <th className="px-5 py-3 text-center">Estado</th>
+                <th className="px-5 py-3 text-center">En la tienda</th>
                 <th className="px-5 py-3"></th>
               </tr>
             </thead>
@@ -62,15 +87,12 @@ export default async function CategoriasPage() {
                 const count = countMap.get(cat.id) ?? 0
                 return (
                   <tr key={cat.id} className="border-t border-gray-3 hover:bg-gray-1 transition-colors">
+                    <td className="px-5 py-3"><CategoryImage id={cat.id} name={cat.name} image={cat.image_url} /></td>
                     <td className="px-5 py-3 font-medium text-dark">{cat.name}</td>
                     <td className="px-5 py-3 text-dark-4 font-mono text-xs">{cat.slug}</td>
                     <td className="px-5 py-3 text-center text-dark">{count}</td>
                     <td className="px-5 py-3 text-center">
-                      <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                        cat.active ? 'bg-green/10 text-green' : 'bg-gray-3 text-dark-3'
-                      }`}>
-                        {cat.active ? 'Activa' : 'Inactiva'}
-                      </span>
+                      <CategoryVisible id={cat.id} name={cat.name} visible={!hiddenIds.has(cat.id)} />
                     </td>
                     <td className="px-5 py-3 text-right">
                       {count === 0 ? (

@@ -1,5 +1,5 @@
 ﻿import { getProductsPaginated } from "@/get-api-data/product";
-import { getCategories } from "@/get-api-data/category";
+import { getCategories, getVisibleCategories } from "@/get-api-data/category";
 import { formatPrice } from "@/utils/formatePrice";
 import Link from "next/link";
 
@@ -69,7 +69,7 @@ export default async function ShopPage({
 
   const [{ products, total }, categories] = await Promise.all([
     getProductsPaginated({ page, limit: LIMIT, category, minPrice, maxPrice, search }),
-    getCategories(),
+    getVisibleCategories(),
   ])
 
   const totalPages = Math.ceil(total / LIMIT)
@@ -95,7 +95,7 @@ export default async function ShopPage({
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar */}
           <aside className="lg:col-span-1">
-            <div className="bg-white border border-gray-3 rounded-2xl p-5 sticky top-28 space-y-6">
+            <div className="bg-white border border-gray-3 rounded-2xl p-5 sticky top-40 space-y-6">
               {/* Categorías */}
               <div>
                 <h2 className="text-base font-semibold text-dark mb-4">Categorías</h2>

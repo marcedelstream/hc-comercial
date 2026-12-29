@@ -14,6 +14,7 @@ const links = [
   { href: '/admin/testimonios',   label: 'Testimonios' },
   { href: '/admin/banners',       label: 'Banners' },
   { href: '/admin/sin-stock',     label: 'Sin stock y avisos' },
+  { href: '/admin/paginas',       label: 'Política y Términos' },
   { href: '/admin/sincronizar',   label: 'Sincronizar' },
   { href: '/admin/configuracion', label: 'Configuración' },
 ]

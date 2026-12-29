@@ -1,8 +1,9 @@
-import { getCategories } from "@/get-api-data/category";
+import { getVisibleCategories } from "@/get-api-data/category";
 import CategoryCarouselArea from "./CategoryCarouselArea";
 
 const Categories = async () => {
-  const categories = await getCategories();
+  const categories = await getVisibleCategories();
+  if (categories.length === 0) return null;
 
   return (
     <section className="overflow-hidden pt-17.5">

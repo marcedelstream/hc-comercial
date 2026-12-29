@@ -4,15 +4,16 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 const useDB = !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
               process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY !== 'REEMPLAZAR_CON_ANON_KEY'
 
+// La oferta aparece solo si está activada en el panel, tiene un producto visible asignado y no venció
 export const getCountdowns = async () => {
   if (!useDB) return [staticCountdown];
 
   const { data } = await supabaseAdmin
     .from('site_settings')
     .select('key, value')
-    .in('key', ['countdown_title', 'countdown_subtitle', 'countdown_end_date', 'countdown_product_slug'])
+    .in('key', ['countdown_title', 'countdown_subtitle', 'countdown_end_date', 'countdown_product_slug', 'countdown_enabled'])
 
-  if (!data || data.length === 0) return [staticCountdown];
+  if (!data || data.length === 0) return [];
 
   const map: Record<string, string> = {}
   for (const row of data) {
@@ -20,6 +21,12 @@ export const getCountdowns = async () => {
       ? row.value.replace(/^"|"$/g, '')
       : String(row.value ?? '')
   }
+
+  if (map['countdown_enabled'] === 'false' || !map['countdown_product_slug']) return [];
+
+  // El día de vencimiento cuenta completo, en hora de Paraguay
+  const endDate = map['countdown_end_date'] ? `${map['countdown_end_date']}T23:59:59-03:00` : undefined
+  if (endDate && new Date(endDate).getTime() < Date.now()) return [];
 
   let productTitle: string | undefined
   let productHref: string | undefined
@@ -42,13 +49,13 @@ export const getCountdowns = async () => {
     }
   }
 
+  if (!productTitle) return [];
+
   return [{
     ...staticCountdown,
     title:    map['countdown_title']    || staticCountdown.title,
     subtitle: map['countdown_subtitle'] || staticCountdown.subtitle,
-    endDate:  map['countdown_end_date'] || undefined,
-    product:  productTitle
-      ? { ...staticCountdown.product, title: productTitle, href: productHref, image: productImage }
-      : staticCountdown.product,
+    endDate:  endDate,
+    product:  { title: productTitle, href: productHref, image: productImage },
   }];
 };

@@ -91,6 +91,7 @@ export async function saveNewArrivalsAction(formData: FormData) {
 
 export async function saveCountdownAction(formData: FormData) {
   const settings = [
+    { key: 'countdown_enabled',      value: formData.get('countdown_enabled') === 'on' ? 'true' : 'false' },
     { key: 'countdown_title',        value: formData.get('countdown_title')        as string },
     { key: 'countdown_subtitle',     value: formData.get('countdown_subtitle')     as string },
     { key: 'countdown_end_date',     value: formData.get('countdown_end_date')     as string },

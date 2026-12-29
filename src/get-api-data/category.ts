@@ -1,5 +1,5 @@
 import { staticCategories } from '@/data/staticData'
-import { getCategoriesFromDB, getCategoryBySlugFromDB } from '@/lib/storefront-data'
+import { getVisibleCategoriesFromDB, getCategoriesFromDB, getCategoryBySlugFromDB } from '@/lib/storefront-data'
 
 const useDB = !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
               process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY !== 'REEMPLAZAR_CON_ANON_KEY'
@@ -7,6 +7,12 @@ const useDB = !!process.env.NEXT_PUBLIC_SUPABASE_URL &&
 export const getCategories = async () => {
   if (!useDB) return staticCategories
   return getCategoriesFromDB()
+}
+
+// Solo las categorías que el panel muestra en la tienda
+export const getVisibleCategories = async () => {
+  if (!useDB) return staticCategories
+  return getVisibleCategoriesFromDB()
 }
 
 export const getCategoryBySlug = async (slug: string) => {

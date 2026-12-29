@@ -1,20 +1,23 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { notFound } from 'next/navigation'
-import { updateProductAction } from './actions'
+import ProductForm from './ProductForm'
+import { DEFAULT_SPECS_TITLE, parseProductExtra, productExtraKey } from '@/lib/product-extra'
 import ProductImageUpload from './ProductImageUpload'
 import SpecsEditor from './SpecsEditor'
 import Link from 'next/link'
 
 export default async function ProductoEditPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const [{ data: p }, { data: allCats }] = await Promise.all([
+  const [{ data: p }, { data: allCats }, { data: extraRow }] = await Promise.all([
     supabaseAdmin.from('products').select('*, categories(id, name)').eq('id', parseInt(id)).single(),
     supabaseAdmin.from('categories').select('id, name').eq('active', true).order('name'),
+    supabaseAdmin.from('site_settings').select('value').eq('key', productExtraKey(parseInt(id))).maybeSingle(),
   ])
 
   if (!p) notFound()
 
   const cat = p.categories as unknown as { id: number; name: string } | null
+  const extra = parseProductExtra(extraRow?.value)
   const images = (p.images as string[]) ?? []
   const specs = (p.additional_information as { name: string; description: string }[]) ?? []
 
@@ -55,7 +58,7 @@ export default async function ProductoEditPage({ params }: { params: Promise<{ i
       </div>
 
       {/* Campos editables */}
-      <form action={updateProductAction.bind(null, p.id)} className="bg-white rounded-xl shadow-1 border border-gray-3 p-6 space-y-5">
+      <ProductForm productId={p.id}>
         <p className="text-xs font-semibold text-dark-4 uppercase tracking-wide">Campos editables por admin</p>
 
         <div>
@@ -114,20 +117,37 @@ export default async function ProductoEditPage({ params }: { params: Promise<{ i
             className="w-full border border-gray-3 rounded-lg px-4 py-2.5 text-sm text-dark focus:outline-none focus:border-blue transition-colors font-mono text-xs" />
         </div>
 
+        {/* Video */}
+        <div>
+          <label htmlFor="video_url" className="block text-sm font-medium text-dark mb-1.5">
+            Video de YouTube <span className="text-dark-4">(opcional)</span>
+          </label>
+          <input id="video_url" name="video_url"
+            defaultValue={extra.videoId ? `https://www.youtube.com/watch?v=${extra.videoId}` : ''}
+            placeholder="Pegá el link del video o el código para insertar"
+            className="w-full border border-gray-3 rounded-lg px-4 py-2.5 text-sm text-dark focus:outline-none focus:border-blue transition-colors" />
+          <p className="text-xs text-dark-4 mt-1.5">
+            Aparece como un botón &quot;Video&quot; junto a las fotos. Vacío = el producto no muestra video.
+          </p>
+        </div>
+
         {/* Especificaciones técnicas */}
         <div>
-          <label className="block text-sm font-medium text-dark mb-1.5">
-            Especificaciones técnicas{' '}
-            <span className="text-dark-4">(se muestran como tabla en la página del producto)</span>
+          <label htmlFor="specs_title" className="block text-sm font-medium text-dark mb-1.5">
+            Título de la tabla de especificaciones
           </label>
+          <input id="specs_title" name="specs_title" maxLength={80}
+            defaultValue={extra.specsTitle ?? ''}
+            placeholder={DEFAULT_SPECS_TITLE}
+            className="w-full border border-gray-3 rounded-lg px-4 py-2.5 text-sm text-dark focus:outline-none focus:border-blue transition-colors" />
+          <p className="text-xs text-dark-4 mt-1.5 mb-4">
+            Vacío = se usa &quot;{DEFAULT_SPECS_TITLE}&quot;. La tabla se muestra solo si tiene filas cargadas.
+          </p>
+          <p className="block text-sm font-medium text-dark mb-1.5">Filas de la tabla</p>
           <SpecsEditor initial={specs} />
         </div>
 
-        <button type="submit"
-          className="bg-blue text-dark font-semibold px-6 py-2.5 rounded-lg hover:bg-blue-dark ease-out duration-200">
-          Guardar cambios
-        </button>
-      </form>
+      </ProductForm>
     </div>
   )
 }

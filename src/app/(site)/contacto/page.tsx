@@ -1,5 +1,6 @@
 ﻿import { Metadata } from 'next'
 import Link from "next/link";
+import { TikTokIcon } from "@/assets/icons/social";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hccomercial.com.py'
 
@@ -122,6 +123,27 @@ export default function ContactoPage() {
                 className="inline-flex items-center gap-2 py-2.5 px-5 bg-blue text-dark font-semibold text-sm rounded-xl hover:bg-yellow-400 ease-out duration-200"
               >
                 @hccomercialpy
+              </Link>
+            </div>
+          </div>
+
+          {/* TikTok */}
+          <div className="bg-white border border-gray-3 rounded-2xl p-6 flex flex-col gap-4">
+            <div className="w-12 h-12 bg-blue rounded-xl flex items-center justify-center shrink-0">
+              <TikTokIcon width={24} height={24} className="text-dark" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-dark mb-1">TikTok</h2>
+              <p className="text-sm text-dark-3 mb-4">
+                Mirá nuestros equipos en video y seguinos para ver las novedades.
+              </p>
+              <Link
+                href="https://www.tiktok.com/@hccomercial"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 py-2.5 px-5 bg-blue text-dark font-semibold text-sm rounded-xl hover:bg-yellow-400 ease-out duration-200"
+              >
+                @hccomercial
               </Link>
             </div>
           </div>
