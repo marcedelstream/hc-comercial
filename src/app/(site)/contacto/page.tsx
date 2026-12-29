@@ -24,7 +24,6 @@ const jsonLdLocalBusiness = {
   name: 'HC COMERCIAL S.R.L.',
   url: SITE_URL,
   telephone: '+595982800258',
-  email: 'ventas@hccomercial.com.py',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Asunción',
@@ -158,8 +157,7 @@ export default function ContactoPage() {
             </div>
             <div>
               <h2 className="text-lg font-semibold text-dark mb-1">Ubicación</h2>
-              <p className="text-sm text-dark-3 mb-1">Asunción, Paraguay</p>
-              <p className="text-sm text-dark-3 mb-4">ventas@hccomercial.com.py</p>
+              <p className="text-sm text-dark-3 mb-4">Asunción, Paraguay</p>
               <Link
                 href="https://maps.app.goo.gl/UsnHsPBwhEU16GnN6"
                 target="_blank"
